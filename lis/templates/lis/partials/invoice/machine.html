@@ -1,0 +1,59 @@
+<table class="table table-sm table-striped">
+    <thead>
+        <th>Sno</th>
+        <th>Particular</th>
+        <th>Unit</th>
+        <th>MLV</th>
+        <th>MHV</th>
+        <th>FLV</th>
+        <th>FHV</th>
+        <th>PLV</th>
+        <th>PHV</th>
+        <th>CLV</th>
+        <th>CHV</th>
+        <th>Ref</th>
+        <th>Is Ref</th>
+        <th>Result</th>
+    </thead>
+    <tbody>
+        {% if tp %}
+            {% for item in tp %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{item.particular}}</td>
+                <td>{{item.unit}}</td>
+                <td>{{item.mlv}}</td>
+                <td>{{item.mhv}}</td>
+                <td>{{item.flv}}</td>
+                <td>{{item.fhv}}</td>
+                <td>{{item.plv}}</td>
+                <td>{{item.phv}}</td>
+                <td>{{item.clv}}</td>
+                <td>{{item.chv}}</td>
+                <td>
+                    <i class="fa fa-eye text-primary"></i>
+                </td>
+                <td><input type="checkbox" name="p_ref"  value="{{item.is_ref}}" {% if item.is_ref %} checked {% endif %} disabled ></td>
+                <td><input type="number" name="result" id="{{item.particular}}" step="0.01" class="form-control w-25"></td>
+                <input type="hidden" name="pid" value="{{item.id}}">
+            </tr>
+            {% endfor %}
+        {% else %}
+        <tr>
+            <td colspan="14" class="bg-soft-danger text-danger text-center">No Particulars Found</td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+{% if tp %}
+<div class="row">
+    <div class="col-12 text-center">
+        <button name="_method" value="finish"  class="btn btn-success btn-sm">
+            Save <i class="fa fa-save"></i>
+        </button>
+        <a data-href="uni://{{ machine.host }},{{ machine.port }},{{ machine.api|safe }},{{invoice_code}}" id="runBtn"  class="btn btn-primary btn-sm">
+            Run <i class="fa fa-wifi"></i>
+        </a>
+    </div>
+</div>
+{% endif %}

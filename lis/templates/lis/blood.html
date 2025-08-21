@@ -1,0 +1,49 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Blood || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Manage Blood</h4>
+            <a href="/blood/create/" hx-boost="true" hx-indicator="#loader" class="btn btn-primary btn-sm">
+                <i class="fa fa-plus"> Add New</i>
+            </a>
+        </div>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-striped" id="datatable">
+                <thead>
+                    <th>Sno</th>
+                    <th>Blood</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    {% for b in bloods %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{b.name}}</td>
+                        <td>{{b.description}}</td>
+                        <td>
+                            <a href="/blood/edit/{{b.id}}" hx-boost="true" hx-indicator="#loader" class="btn btn-primary btn-sm">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <form class="d-inline-block" action="/blood/edit/{{b.id}}" hx-confirm="Are you sure to delete ? " hx-boost="true" hx-indicator="#loader" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" name="_method" value="delete" class="btn btn-sm btn-danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

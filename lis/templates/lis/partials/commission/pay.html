@@ -1,0 +1,33 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Pay Commission || Unilis
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/doctor">Doctor</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Pay</a></li>
+        </ul>
+        <form class="row from-horizontal" method="post" hx-boost="true" hx-indicator="#loader" action="/commission/pay/{{doctor.id}}" >
+            {% csrf_token %}
+            <div class="col-sm-12 col-md-6 col-lg-6">
+                <div class="mb-2">
+                    <label for="" class="form-label">Amount</label>
+                    <input type="number" name="amount"  class="form-control"  placeholder="Enter Amount" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 ">
+                    <button name="_method" value="pay" class="btn btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

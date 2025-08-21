@@ -1,0 +1,13 @@
+{% if messages %}
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 2000" id="notification">
+    {% for message in messages %}
+    <div class="toast {{ message.tags }} show w-100 ">
+        <div class="toast-header">
+            <strong class="me-auto h4">Notification</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body h6 text-white">{{message}}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

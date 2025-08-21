@@ -1,0 +1,43 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Edit Specimen || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/specimen">Specimen</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Edit</a></li>
+        </ul>
+        <form class="from-horizontal" hx-indicator="#loader" hx-boost="true" method="post" action="/specimen/edit/{{specimen.id}}" >
+            {% csrf_token %}
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Name</label>
+                    <input type="text" name="name" value="{{specimen.name}}" class="form-control"  placeholder="Enter Specimen Name" required>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        {% for k,v in status_choices %}
+                            <option value="{{k}}" {% if k == specimen.status %} selected {% endif %}  >{{v}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 ">
+                    <button name="_method" value="update" class="btn btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

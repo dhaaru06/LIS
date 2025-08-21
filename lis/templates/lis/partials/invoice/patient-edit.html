@@ -1,0 +1,86 @@
+<form action="" class="form-horizontal" method="post">
+    {% csrf_token %}
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="" class="form-label">Date</label>
+            <input type="date" name="created_at" value="{{ invoice.invoice_date|date:'Y-m-d'|default:current_date }}" class="form-control" max="" required />
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Invoice No</label>
+            <input type="text" name="invoice_no" value="{{invoice.invocice_no}}" placeholder="Enter Invoice No" class="form-control" readonly required />
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Patient Id</label>
+            <input type="text" name="code" placeholder="Enter Patient Id" value="{{invoice.patient.code}}" class="form-control" required  readonly />
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Blood Group</label>
+            <select name="blood" class="form-select">
+                {% for bg in blood_choices %}
+                <option value="{{bg.id}}" {% if invoice.patient.blood == bg %} selected {% endif %} >{{bg.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="" class="form-label">Patient Name</label>
+            <input type="text" name="patient_name" value="{{invoice.patient.name|default:''}}" class="form-control" placeholder="Enter Patient Name" required />
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Mobile No</label>
+            <input type="text" pattern="[0-9]+" value="{{invoice.patient.contact|default:''}}" name="mobileno" maxlength="10" class="form-control" placeholder="Enter Mobile No." required />
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Whatsapp No</label>
+            <input type="text" pattern="[0-9]+" value="{{invoice.patient.contact|default:''}}" name="whatsapp" maxlength="10" class="form-control" placeholder="Enter Whatsapp No." required />
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Email</label>
+            <input type="email" name="email" value="{{invoice.patient.email|default:''}}" class="form-control" placeholder="Enter Email Address." required />
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="" class="form-label">Gender</label>
+            <select name="gender" id="" class="form-select">
+                {% for k,v in gender_choices %}
+                <option value="{{k}}" {% if invoice.patient.gender == k %} selected {% endif %} >{{v}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-3">                            
+            <label for="" class="form-label">Date of birth </label>
+            <input type="date" name="dob" value="{{ invoice.patient.dob|date:'Y-m-d' }}" placeholder="Enter Date of Birth" class="form-control" max="{{current_date}}"  required >
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Age</label>
+            <input type="number" name="age" value="{{invoice.patient.age}}" placeholder="Enter Age in numbers" class="form-control" required>
+        </div>
+        <div class="col-3">
+            <label for="" class="form-label">Period</label>
+            <select name="period" class="form-select">
+                {% for k,v in period_choices %}
+                <option value="{{k}}" {% if k == invoice.patient.period %} selected {% endif %} >{{v}}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <label for="" class="form-label">Doctor</label>
+            <select name="doctor" class="form-select">
+                {% for d in doctor_choices %}
+                <option value="{{d.id}}" {% if invoice.doctor == d %} selected {% endif %} >{{d.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 text-center">
+            <button name="_method" value="save_patient" class="btn btn-success btn-sm">
+                Save <i class="fa fa-save"></i>
+            </button>
+        </div>
+    </div>
+</form>

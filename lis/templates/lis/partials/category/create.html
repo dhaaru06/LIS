@@ -1,0 +1,39 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Add Category || Unilis
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/category">Categorys</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Add</a></li>
+        </ul>
+        <form class="from-horizontal" method="post" hx-boost="true" hx-indicator="#loader" action="/category/create/" >
+            {% csrf_token %}
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Name</label>
+                    <input type="text" name="name"  class="form-control"  placeholder="Enter Category Name" required>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Short Name</label>
+                    <input type="text" name="short_name" class="form-control" placeholder="Enter Short Name" required >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 ">
+                    <button class="btn btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

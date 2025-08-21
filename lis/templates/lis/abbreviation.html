@@ -1,0 +1,49 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Abbreviations || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Manage Abbreviations</h4>
+            <a href="/abbreviation/create/" hx-boost="true" hx-indicator="#loader" class="btn btn-primary btn-sm">
+                <i class="fa fa-plus"> Add New</i>
+            </a>
+        </div>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-striped" id="datatable">
+                <thead>
+                    <th>Sno</th>
+                    <th>Short Name</th>
+                    <th>Long Name</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    {% for abbr in abbrs %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{abbr.word}}</td>
+                        <td>{{abbr.meaning}}</td>
+                        <td>
+                            <a href="abbreviation/edit/{{abbr.id}}" hx-boost="true" hx-indicator="#loader" class="btn btn-primary btn-sm">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <form action="abbreviation/edit/{{abbr.id}}"  class="d-inline-block" hx-confirm="Are you sure to delete ? " hx-boost="true" hx-indicator="#loader" method="POST" >
+                                {% csrf_token %}
+                                <button type="submit" name="_method" value="delete" class="btn btn-sm btn-danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

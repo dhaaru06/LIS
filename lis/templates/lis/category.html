@@ -1,0 +1,49 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Category || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Manage Categorys</h4>
+            <a href="category/create/" class="btn btn-primary btn-sm" hx-boost="true" hx-indicator="#loader" >
+                <i class="fa fa-plus"> Add New</i>
+            </a>
+        </div>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-striped" id="datatable">
+                <thead>
+                    <th>Sno</th>
+                    <th>Name</th>
+                    <th>Short Name</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    {% for c in categorys %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{c.name}}</td>
+                        <td>{{c.short_name}}</td>
+                        <td>
+                            <a href="category/edit/{{c.id}}" class="btn btn-primary btn-sm" hx-boost="true" hx-indicator="#loader" >
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <form action="category/edit/{{c.id}}" class="d-inline-block" hx-confirm="Are you sure to delete ? " hx-indicator="#loader" hx-boost="true" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" name="_method" value="delete" class="btn btn-sm btn-danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

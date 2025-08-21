@@ -1,0 +1,49 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Unit || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Manage Units</h4>
+            <a href="/unit/create/" class="btn btn-primary btn-sm" hx-boost="true" hx-indicator="#loader" >
+                <i class="fa fa-plus"> Add New</i>
+            </a>
+        </div>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-striped" id="datatable">
+                <thead>
+                    <th>Sno</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    {% for u in units %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{u.name}}</td>
+                        <td>{{u.decription}}</td>
+                        <td>
+                            <a href="/unit/edit/{{u.id}}" class="btn btn-primary btn-sm" hx-boost="true" hx-indicator="#loader" >
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <form action="unit/edit/{{u.id}}" class="d-inline-block" hx-confirm="Are you sure to delete ? " hx-boost="true" hx-indicator="#loader" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" name="_method" value="delete" class="btn btn-sm btn-danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

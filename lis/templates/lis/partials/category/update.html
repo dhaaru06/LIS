@@ -1,0 +1,49 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Edit Category || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/category">Categorys</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Edit</a></li>
+        </ul>
+        <form class="from-horizontal" method="post" hx-boost="true" hx-indicator="#loader" action="/category/edit/{{category.id}}" >
+            {% csrf_token %}
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Name</label>
+                    <input type="text" name="name" value="{{category.name}}" class="form-control"  placeholder="Enter Category Name" required>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Short Name</label>
+                    <input type="text" name="short_name" value="{{category.short_name}}"class="form-control" placeholder="Enter Short Name" required >
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        {% for k,v in status_choices %}
+                            <option value="{{k}}" {% if k == category.status %} selected {% endif %}  >{{v}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 ">
+                    <button name="_method" value="update" class="btn btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

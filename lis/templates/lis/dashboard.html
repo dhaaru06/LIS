@@ -1,0 +1,79 @@
+{% extends 'lis/base.html' %}
+{% load static %}
+
+{% block title %}
+Home Page || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{patients.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'patient' %}">Total Patients</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{tests.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'test' %}">Total Tests</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{invoices.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'invoice_list' %}">Total Invoices</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{abbr.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'abbreviation' %}">Total Abbreviations</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{blood.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'blood' %}">Total Blood</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{unit.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'unit' %}">Total Unit</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">{{doctor.total}}</h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'doctor' %}">Total Doctor</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3 col-sm-12">
+        <div class="card text-center">
+            <div class="mb-2 card-body text-muted">
+                <h3 class="text-info mt-2">
+                    {% if commission.total %}
+                    {{commission.total}}
+                    {% endif %}
+                </h3> 
+                <a hx-boost="true" hx-indicator="#loader" href="{% url 'doctor' %}">Balance Commission</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,129 @@
+{% load arrow %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+    <link href="{% static 'assets/invoice/style.css' %}" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+    <!-- Bootstrap Css -->
+    <link href="{% static 'assets/css/bootstrap.min.css' %}" id="bootstrap-style" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="tm_container">
+        <div class="tm_invoice_wrap">
+          <div class="tm_invoice tm_style1 tm_type1" id="tm_download_section">
+            <div class="tm_invoice_in">
+              <div class="tm_invoice_head tm_top_head tm_align_center">
+                <div class="tm_invoice_left">
+                  <div class="tm_logo"><img src="https://drefresh.com/ogtag.png" alt="Logo"></div>
+                </div>
+                <div class="tm_invoice_right tm_text_right tm_mobile_hide">
+                    <div class="tm_f40 tm_text_uppercase tm_white_color">Report</div>
+                </div>
+                <div class="tm_shape_bg tm_accent_bg tm_mobile_hide" style="background-color:#262a61 !important"></div>
+            </div>
+            <div class="tm_invoice_head tm_mb10 h-100">
+                <table class="table table-borderless table-sm">
+                    <tbody>
+                        <tr>
+                            <td><b>Name</b></td>
+                            <td>{{invoice.patient.name}}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Age</b></td>
+                            <td>{{invoice.patient.age}} {{invoice.patient.get_period_display }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Gender</b></td>
+                            <td>{{invoice.patient.gender}}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Contact</b></td>
+                            <td>{{invoice.patient.contact}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="table table-borderless table-sm">
+                    <tbody>
+                        <tr>
+                            <td><b>Refer</b></td>
+                            <td>{{invoice.doctor.name}}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Time</b></td>
+                            <td>{{invoice.invoice_date}}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Patient Id</b></td>
+                            <td>{{invoice.patient.code}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tm_table tm_style1">
+                <table class="table table-bordered">
+                    <tbody>
+                        {% for test,results in data.items %}
+                        <tr class="text-center">
+                            <td colspan="10"><b>{{test.name}}</b></td>
+                        </tr>
+                        <tr>
+                            <td><b>Specimen</b></td>
+                            <td><b>Test</b></td>
+                            <td><b>Result</b></td>
+                            <td><b>Unit</b></td>
+                            <td><b>Range</b></td>
+                            <td><td><b>Reference</b></td></td>
+                        </tr>
+                        {% for r in results %}
+                        <tr>
+                            <td>{{test.specimen}}</td>
+                            <td>{{r.particular}}</td>
+                            <td>{{r.result}}</td>
+                            <td>{{r.particular.unit}}</td>
+                            <td>
+                                {% if invoice.patient.period == 'y' %}
+                                    {% if invoice.patient.gender == 'm' or invoice.patient.gender == 'others' %}
+                                        {{r.particular.mlv}}  - {{r.particular.mhv}}
+                                        <td>
+                                            {% compare_result r.result r.particular.mlv r.particular.mhv  %}
+                                        </td>                                    
+                                    {% endif %}
+                                    {% if invoice.patient.gender == 'f' or invoice.patient.gender == 'others' %}
+                                        {{r.particular.flv}}  - {{r.particular.fhv}}
+                                        <td>
+                                            {% compare_result r.result r.particular.mlv r.particular.mhv  %}
+                                        </td>
+                                    {% endif %}
+                                {% endif %}
+                                {% if invoice.patient.period == 'd' or invoice.patient.period == 'm' %}
+                                    {% if invoice.patient.gender == 'm' or invoice.patient.gender == 'others' %}
+                                        {{r.particular.clv}}  - {{r.particular.chv}}
+                                        <td>
+                                            {% compare_result r.result r.particular.mlv r.particular.mhv  %}
+                                        </td>
+                                    {% endif %}
+                                    {% if invoice.patient.gender == 'f' or invoice.patient.gender == 'others' %}
+                                        {{r.particular.plv}}  - {{r.particular.phv}}
+                                        <td>
+                                            {% compare_result r.result r.particular.mlv r.particular.mhv  %}
+                                        </td>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                            <td>{{r.particular.reference}}</td>
+                        </tr>
+                        {% endfor %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</body>
+</html>

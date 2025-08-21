@@ -1,0 +1,39 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Add Abbreviation || Unilis
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/abbreviation">Abbreviations</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Add</a></li>
+        </ul>
+        <form class="from-horizontal" hx-boost="true" hx-indicator="#loader" method="post" action="/abbreviation/create/" >
+            {% csrf_token %}
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Short Name</label>
+                    <input type="text" name="shortName" id="" class="form-control"  placeholder="Enter Short Name" required>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Long Name</label>
+                    <input type="text" name="longName" id="" class="form-control" placeholder="Enter Long Name" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 ">
+                    <button class="btn btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

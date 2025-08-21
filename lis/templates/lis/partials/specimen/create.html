@@ -1,0 +1,33 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Add Specimen || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/specimen">Specimen</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Add</a></li>
+        </ul>
+        <form class="from-horizontal" method="post" hx-boost="true" hx-indicator="#loader" action="/specimen/create/" >
+            {% csrf_token %}
+            <div class="row mb-2">
+                <div class="col-6">
+                    <label for="" class="form-label">Name</label>
+                    <input type="text" name="name" id="" class="form-control"  placeholder="Enter Specimen Name" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 ">
+                    <button class="btn btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

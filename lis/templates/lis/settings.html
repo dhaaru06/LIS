@@ -1,0 +1,42 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Settings || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="row">
+    <div class="card col-sm-12 col-lg-4 col-md-6">
+        <div class="card-body">
+            <h4 class="card-title">Machine Configuration</h4>
+            <hr>
+            <div class="card-body">
+                <form class="row from-horizontal" method="post" hx-boost="true" hx-indicator="#loader" action="{% url 'settings' %}" >
+                    {% csrf_token %}
+                    <div class="col-12">
+                        <div class="mb-2">
+                            <label for="" class="form-label">IP Address</label>
+                            <input type="text" name="host"  class="form-control" placeholder="Enter IP Address" value="{{machine.host}}" required>
+                        </div>
+                        <div class="mb-2">
+                            <label for="" class="form-label">PORT</label>
+                            <input type="text" name="port" class="form-control" placeholder="Enter Port No." value="{{machine.port}}" maxlength="4" required >
+                        </div>
+                        <div class="mb-2">
+                            <label for="" class="form-label">API</label>
+                            <input type="text" name="api" class="form-control" placeholder="Enter API Url." value="{{machine.api}}" readonly required >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button name="_method" value="machine_update" class="btn btn-success">
+                                Save <i class="fa fa-save"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

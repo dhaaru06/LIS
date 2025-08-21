@@ -1,0 +1,67 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Bulk Message || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Whatsapp Bulk Message</h4>
+            <form hx-post="{% url 'bulkmsg' %}" hx-boost="true" id="uploadForm" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="file" name="csv_file" class="filestyle" data-input="false" data-buttonname="btn-secondary" onchange="document.getElementById('uploadForm').submit();">
+            </form>
+        </div>
+        <hr>
+        {% if request.method == 'POST' %}
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hovered table-bordered table-sm">
+                        <thead>
+                            <th>#</th>
+                            <th>Contact</th>
+                            <th>Result</th>
+                        </thead>
+                        <tbody>
+                            {% for row in table_data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ row.contact }}</td>
+                                <td>{{ row.result }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="2">Total Sent</th>
+                                <td class="text-success">0</td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Total Failed</th>
+                                <td class="text-danger">0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="col-6">
+                    <button class="btn btn-success btn-sm">
+                        <i class="mdi mdi-whatsapp"></i>
+                        Start
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="row">
+            <div class="col-12 text-center card card-body">
+                <i class="mdi mdi-alert-circle-outline fa-8x"></i>
+                <p>CSV File Not Found</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,60 @@
+{% load static %}
+<header id="page-topbar">
+    <div class="navbar-header">
+        <div class="d-flex">
+            <div class="navbar-brand-box">
+                <a href="{% url 'dashboard' %}" class="logo logo-dark">
+                    <span class="logo-sm">
+                        <img src="https://drefresh.com/ogtag.png" alt="" height="22">
+                    </span>
+                    <span class="logo-lg">
+                        <img src="https://drefresh.com/logo.png" alt="" height="50">
+                    </span>
+                </a>
+
+                <a href="{% url 'dashboard' %}" class="logo logo-light">
+                    <span class="logo-sm">
+                        <img src="https://drefresh.com/ogtag.png" alt="" height="22">
+                    </span>
+                    <span class="logo-lg">
+                        <img src="https://drefresh.com/logo.png" alt="" style="object-fit: contain;" height="50">
+                    </span>
+                </a>
+            </div>
+
+            <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect" id="vertical-menu-btn">
+                <i class="mdi mdi-menu"></i>
+            </button>
+
+            <div class="d-none d-sm-block ms-2">
+                <h4 class="page-title font-size-18">UNILIS</h4>
+            </div>
+        </div>
+        <div class="d-flex">
+
+            <div class="dropdown d-none d-lg-inline-block">
+                <button type="button" class="btn header-item noti-icon waves-effect" data-bs-toggle="fullscreen">
+                    <i class="mdi mdi-fullscreen"></i>
+                </button>
+            </div>
+            <button type="button" class="btn text-primary header-item waves-effect show" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                <i class="fa fa-user"></i> 
+                {{request.user}}
+            </button>
+            <div class="dropdown d-inline-block ms-2">
+                <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <img class="rounded-circle header-profile-user" src="https://drefresh.com/ogtag.png"
+                        alt="Unilis">
+                </button>
+            </div>
+
+            <div class="dropdown d-inline-block">
+                <a href="/settings" hx-boost="true" hx-indicator="#loader" class="align-content-center btn header-item noti-icon right-bar-toggle waves-effect">
+                    <i class="mdi mdi-spin mdi-cog"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>

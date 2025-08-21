@@ -1,0 +1,42 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Download Exe || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Download Unilis Exe version</h4>
+        </div>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-striped" id="datatable">
+                <thead>
+                    <th>Sno</th>
+                    <th>Exe</th>
+                    <th>Version</th>
+                    <th>Released</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    {% for b in builds %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{b.title}}</td>
+                        <td>{{b.version}}</td>
+                        <td>{{b.created_at}}</td>
+                        <td>
+                            <a href="{{b.installer.url}}" class="btn btn-primary btn-sm" download >
+                                <i class="fa fa-cloud-download-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

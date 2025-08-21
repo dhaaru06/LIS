@@ -1,0 +1,75 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Edit Test || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/test">Test</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Edit</a></li>
+        </ul>
+        <form hx-boost="true" hx-indicator="#loader" action="/test/edit/{{test.id}}" class="row fom-horizontal" method="post">
+            {% csrf_token %}
+            <div class="col-6">
+                <div class="mb-2">
+                    <label for="" class="form-label">Code</label>
+                    <input type="text" name="code" value="{{test.code}}" class="form-control" placeholder="Enter Test Code" readonly required>
+                </div>
+                <div class="mb-2">
+                    <label for="" class="form-label">Name</label>
+                    <input type="text" name="name" value="{{test.name}}" class="form-control" placeholder="Enter Test Name"  required>
+                </div>
+                <div class="mb-2">
+                    <label for="" class="form-label">Description</label>
+                    <input type="text" name="desc" value="{{test.description}}" class="form-control"  placeholder="Enter Test Description" >
+                </div>
+                <div class="mb-2">
+                    <label for="" class="form-label">Amount</label>
+                    <input type="number" min="0" name="charges"  value="{{test.charges}}" class="form-control"  placeholder="Enter Amount" required >
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="mb-2">
+                    <label for="" class="form-label">Choose Type</label>
+                    <select name="type" class="form-select">
+                        {% for k,v in type_choices %}
+                        <option value="{{k}}" {% if test.test_type == k %} selected {% endif %} >{{v}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label for="" class="form-label">Choose Category</label>
+                    <select name="category" class="form-select">
+                        {% for c in categorys %}
+                        <option value="{{c.id}}" {% if test.category == c %} selected {% endif %} >{{c.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label for="" class="form-label">Choose Specimen</label>
+                    <select name="specimen" class="form-select">
+                        {% for s in specimens %}
+                        <option value="{{s.id}}" {% if test.specimen == s %} selected {% endif %} >{{s.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label for="" class="form-label">Interpretation</label>
+                    <textarea name="interpretation" rows="1" class="form-control">{{test.interpretation}}</textarea>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="mb-2 text-center">
+                    <button name="_method" value="update" class="btn btn-sm btn-success">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,102 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Login | Unilis </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Unilis - Laboratory Information System" name="description" />
+    <meta content="Anwar Mydheen K" name="author" />
+    <meta name="keywords" content="{{ seo.keywords|default:'unilis, LIS, lis, Laboratory Information System, Hospial Management Software, Python Django Medical, Medical Software Python' }}" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="{% static 'assets/images/fav.jpeg' %}">
+    
+    
+    <meta property="og:title" content="Login - Unilis Laboratory Information System" />
+    <meta property="og:description" content="Django Laboratory Information System Unilis - Open Source Software" />
+    <meta property="og:url" content="{{ seo.og_url|default:request.build_absolute_uri }}" />
+    <meta property="og:image" content="{{ seo.og_image|default:'/static/assets/images/fav.jpeg' }}" />
+    <meta property="og:type" content="website">
+
+    <!-- Bootstrap Css -->
+    <link href="{% static 'assets/css/bootstrap.min.css' %}" id="bootstrap-style" rel="stylesheet" type="text/css" />
+
+    <!-- Icons Css -->
+    <link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="{% static 'assets/css/app.min.css' %}" id="app-style" rel="stylesheet" type="text/css" />
+
+
+</head>
+
+<body class="account-bg">
+
+    <!-- Loader -->
+    <div id="preloader">
+        <div id="status">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div class="account-pages my-5 pt-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6 col-xl-5">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text-center mt-4">
+                                <div class="mb-3">
+                                    <a href="{% url 'dashboard' %}" class="auth-logo">
+                                        <img src="https://drefresh.com/logo.png" height="30" class="logo-dark mx-auto"
+                                            alt="">
+                                        <img src="https://drefresh.com/logo.png" height="30" class="logo-light mx-auto"
+                                            alt="">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-size-18 text-muted mt-2 text-center">Welcome Back !</h4>
+                                <p class="text-muted text-center mb-4">Sign in to continue to Unilis.</p>
+
+                                <form class="form-horizontal" method="post" action="{% url 'login' %}">
+                                    {% csrf_token %}
+                                    <div class="mb-3">
+                                        <label class="form-label" for="username">Username</label>
+                                        <input type="text" name="username" class="form-control" id="username"
+                                            placeholder="Enter username">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label" for="userpassword">Password</label>
+                                        <input type="password" name="password" class="form-control" id="userpassword"
+                                            placeholder="Enter password">
+                                    </div>
+                                    <div class="mb-3 row mt-4">
+                                        <div class="col-sm-12 text-center">
+                                            <button class="btn btn-primary w-md waves-effect waves-light"
+                                                type="submit">Log In</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'lis/inc/notification.html' %}
+    <script src="{% static 'assets/libs/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/libs/metismenu/metisMenu.min.js' %}"></script>
+    <script src="{% static 'assets/libs/simplebar/simplebar.min.js' %}"></script>
+    <script src="{% static 'assets/libs/node-waves/waves.min.js' %}"></script>
+    <script src="{% static 'assets/js/app.js' %}"></script>
+
+</body>
+
+</html>

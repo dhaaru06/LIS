@@ -1,0 +1,72 @@
+<div class="row form-horizontal" method="post">
+    <div class="col-6 mb-2 ">
+        <div class="row">
+            <div class="col">
+                <label for="" class="form-label">Choose Test</label>
+                <div class="input-group">
+                    <select name="test" class="form-select">
+                        {% for t in tests %}
+                        <option value="{{t.id}}">{{t.name}}</option>
+                        {% endfor %}
+                    </select>
+                    <button name="_method" value="add_test" class="btn btn-primary">
+                        <i class="fa fa-plus"></i>
+                        Add
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <label for="" class="form-label">Subtotal</label>
+                <input type="number" name="subtotal" value="{{request.session.subtotal|default:0}}" min="0" placeholder="Enter Subtotal" class="form-control" readonly>
+            </div>
+            <div class="col-6">
+                <label for="" class="form-label">Discount</label>
+                <input type="number" name="discount" value="{{request.session.discount|default:0}}" min="0" max="100" placeholder="Enter Discount" class="form-control">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <label for="" class="form-label">Tax</label>
+                <input type="number" name="tax" value="{{request.session.tax|default:0}}"  min="0" max="100" placeholder="Enter Discount" class="form-control">
+            </div>
+            <div class="col-6">
+                <label for="" class="form-label">Grand Total</label>
+                <input type="number" name="grandtotal" value="{{request.session.grandtotal|default:0}}" min="0" placeholder="Enter GrandTotal" class="form-control" readonly>
+            </div>
+        </div>
+    </div>
+    <div class="col-6">
+        <table class="table table-sm  table-striped table-responsive">
+            <thead>
+                <th>Sno</th>
+                <th>Test</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </thead>
+            <tbody>
+                {% if request.session.tests %}
+                {% for t in request.session.tests %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{t.name}}</td>
+                    <td>{{t.charges}}</td>
+                    <td>
+                        <input type="hidden" name="tests_taken" value="{{t.id}}">
+                        <input type="hidden" name="index" value="{{ forloop.counter0 }}">
+                        <button name="_method" value="remove_test" class="btn btn-danger btn-sm">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr class="text-center text-danger">
+                    <td colspan="5">No Tests Added</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>

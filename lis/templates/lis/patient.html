@@ -1,0 +1,51 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Patients || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Manage Patients</h4>
+        </div>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-striped" id="datatable">
+                <thead>
+                    <th>Sno</th>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Blood</th>
+                    <th>Gender</th>
+                    <th>DOB</th>
+                    <th>Age</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    {% for p in patients %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{p.code}}</td>
+                        <td>{{p.name}}</td>
+                        <td>{{p.blood}}</td>
+                        <td>{{p.get_gender_display }}</td>
+                        <td>{{p.dob}}</td>
+                        <td>{{p.age}}  {{p.get_period_display}}</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" href="tel:{{p.contact}}">
+                                <i class="fa fa-phone"></i>
+                            </a>
+                            <a href="https://wa.me/{{p.contact}}?text=Hello" class="btn btn-success btn-sm" target="_blank">
+                                <i class="dripicons-message"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

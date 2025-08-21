@@ -1,0 +1,104 @@
+ <!-- ========== Left Sidebar Start ========== -->
+ <div class="vertical-menu">
+
+    <div data-simplebar class="h-100">
+
+        <!--- Sidemenu -->
+        <div id="sidebar-menu">
+            <!-- Left Menu Start -->
+            <ul class="metismenu list-unstyled" id="side-menu">
+                <li>
+                    <a href="{% url 'dashboard' %}" hx-boost="true" hx-indicator="#loader" class="waves-effect">
+                        <i class="dripicons-device-desktop"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'version' %}" hx-boost="true" hx-indicator="#loader" class="waves-effect">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        <span>Unilis Exe</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'invoice' %}"  hx-boost="true" hx-indicator="#loader" class="waves-effect">
+                        <i class="dripicons-document-new"></i>
+                        <span>Invoice</span>
+                    </a>
+                    <a href="{% url 'invoice_list' %}"  hx-boost="true" hx-indicator="#loader" class="waves-effect">
+                        <i class="dripicons-checklist"></i>
+                        <span>Invoice List</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'abbreviation' %}"  hx-boost="true"  hx-indicator="#loader" >
+                        <i class="fa fa-bible"></i>
+                        <span>Abbreviations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'blood' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="fa fa-bacteria"></i>
+                        <span>Blood Group</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'doctor' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="fa fa-user-md"></i>
+                        <span>Doctor</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'unit' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="fa fa-balance-scale"></i>
+                        <span>Unit</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'category' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="fa fa-window-restore"></i>
+                        <span>Category</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'specimen' %}"  hx-boost="true" hx-indicator="#loader"  >
+                        <i class="dripicons-ticket"></i>
+                        <span>Specimen</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'test' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="fa fa-syringe"></i>
+                        <span>Test</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'patient' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="fa fa-user-plus"></i>
+                        <span>Patient</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'bulkmsg' %}"  hx-boost="true" hx-indicator="#loader" >
+                        <i class="mdi mdi-whatsapp"></i>
+                        <span>Bulk Message</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'logout' %}" >
+                        <i class="fa fa-user-lock"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Sidebar -->
+    </div>
+</div>
+<!-- Left Sidebar End -->

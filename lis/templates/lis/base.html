@@ -1,0 +1,124 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>{{seo.title}}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{{ seo.description|default:'Unilis - Laboratory Information System Open Source Django' }}">
+        <meta name="keywords" content="{{ seo.keywords|default:'unilis, LIS, lis, Laboratory Information System, Hospial Management Software, Python Django Medical, Medical Software Python' }}" />
+        <meta name="author" content="Anwar Mydheen K" />
+
+        <meta property="og:title" content="{{ seo.og_title|default:'Unilis Laboratory Information System' }}" />
+        <meta property="og:description" content="{{ seo.og_description|default:'Unilis - Laboratory Information System Open Source Django' }}" />
+        <meta property="og:url" content="{{ seo.og_url|default:request.build_absolute_uri }}" />
+        <meta property="og:image" content="{{ seo.og_image|default:'/static/assets/images/fav.jpeg' }}" />
+        <meta property="og:type" content="website">
+
+        <meta name="htmx-config" content='{"historyCacheSize": 1, "refreshOnHistoryMiss": true}' />
+
+        <!-- App favicon -->
+        <link rel="shortcut icon" href="{% static 'assets/images/fav.jpeg' %}">
+        <!-- Bootstrap Css -->
+        <link href="{% static 'assets/css/bootstrap.min.css' %}" id="bootstrap-style" rel="stylesheet" type="text/css" />
+        <!-- Icons Css -->
+        <link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+        <!-- App Css-->
+        <link href="{% static 'assets/css/app.min.css'%}" id="app-style" rel="stylesheet" type="text/css" />
+        <link href="{% static 'assets/libs/select2/css/select2.min.css' %}" rel="stylesheet" type="text/css" />
+
+        <script src="{% static 'assets/libs/jquery/jquery.min.js' %}"></script>
+        <script src="{% static 'assets/js/htmx.min.js' %}"></script>
+
+        <link href="{% static 'assets/libs/alertify.js/css/alertify.css' %}" rel="stylesheet" type="text/css">
+
+        <!-- DataTables -->
+        <link href="{% static 'assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css' %}" rel="stylesheet" type="text/css" />
+        <link href="{% static 'assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css' %}" rel="stylesheet"
+            type="text/css" />
+
+        <!-- Responsive datatable examples -->
+        <link href="{% static 'assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css' %}" rel="stylesheet"
+            type="text/css" />
+        
+        <style>
+            .loader {
+              display: none !important; /* Hidden by default */
+              position: fixed;
+              top: 0;
+              width: calc(100% - 250px);
+              height: 100%;
+              background-color: #f3f3f3;/* Optional: semi-transparent background */
+              z-index: 1000; /* Ensure it appears on top of other elements */
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            
+            .loader.htmx-request {
+              display: flex !important; /* Show spinner during request */
+            }
+            
+            @keyframes spin {
+              0% { transform: rotate(0deg); }
+              100% { transform: rotate(360deg); }
+            }
+        </style>
+
+    </head>
+    <body data-sidebar="dark">
+
+        {% if not request.headers.HX_REQUEST %}
+        <div id="preloader">
+            <div id="status">
+                <div class="spinner"></div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% include 'lis/inc/modals.html' %}
+        <div id="layout-wrapper">
+            {% include 'lis/inc/header.html' %}
+            {% include 'lis/inc/left-sidebar.html' %}
+            <div class="main-content">
+                <div class="page-content">
+                    <div id="loader" class="loader">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="container-fluid">
+                        {% block content %}
+                        {% endblock content %}         
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% include 'lis/inc/notification.html' %}
+        <script src="{% static 'assets/libs/alertify.js/js/alertify.js' %}"></script>
+        <script src="{% static 'assets/js/pages/alertify-init.js' %}"></script>
+        <script src="{% static 'assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+        <script src="{% static 'assets/libs/metismenu/metisMenu.min.js' %}"></script>
+        <script src="{% static 'assets/libs/simplebar/simplebar.min.js' %}"></script>
+        <script src="{% static 'assets/libs/node-waves/waves.min.js '%}"></script>
+        <script src="{% static 'assets/js/pages/dashboard.init.js' %}"></script>
+        <script src="{% static 'assets/js/pages/form-advanced.init.js' %}"></script>
+        <script src="{% static 'assets/js/app.js' %}"></script>
+        <script src="{% static 'assets/libs/select2/js/select2.min.js' %}"></script>
+        <script src="{% static 'assets/libs/datatables.net/js/jquery.dataTables.min.js' %}"></script>
+        <script src="{% static 'assets/libs/admin-resources/bootstrap-filestyle/bootstrap-filestyle.min.js' %}"></script>
+        <script src="{% static 'assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js' %}"></script>    
+        <script>
+            $(document).ready(function(e){
+                $('#datatable').DataTable({
+                    lengthMenu:[5,10,25,50,100],
+                });
+            });
+            $(document).on('click','.manage',function(e){
+                var url = $(this).data('url');
+                $('.modal-body').load(url, function() {
+                    $('#addModal').modal('show');
+                })
+            });
+        </script>        
+    </body>
+</html>

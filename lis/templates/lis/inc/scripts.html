@@ -1,0 +1,8 @@
+<script>
+    $(document).on('click','.manage',function(e){
+        var url = $(this).data('url');
+        $('.modal-body').load(url, function() {
+            $('#addModal').modal('show');
+        })
+    });
+</script>

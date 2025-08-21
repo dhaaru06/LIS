@@ -1,0 +1,93 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Invoice || LIS
+{% endblock title%}
+
+{% block content %}
+{% now "Y-m-d" as current_date %}
+<ul class="breadcrumb bg-white">
+    <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+    <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/invoice_list">Invoices</a></li>
+    <li class="breadcrumb-item"><a hx-boost="true"  href="#">Add</a></li>
+</ul>
+<form class="card" hx-boost="true" method="post">
+    <div class="card-body">
+        <h4 class="card-title">Invoice Creation</h4>
+        <ul class="nav nav-tabs nav-tabs-custom nav-justified" role="tablist">
+            <li class="nav-item waves-effect waves-light">
+                <a class="nav-link active" data-bs-toggle="tab" href="#patient"
+                    role="tab">Patient Registeration</a>
+            </li>
+            <li class="nav-item waves-effect waves-light">
+                <a class="nav-link" data-bs-toggle="tab" href="#test"
+                    role="tab">Test Selection</a>
+            </li>
+            <li class="nav-item waves-effect waves-light">
+                <a class="nav-link" data-bs-toggle="tab" href="#machine"
+                    role="tab">Machine</a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane active p-3" id="patient" role="tabpanel">
+                {% include 'lis/partials/invoice/patient.html' %}
+            </div>
+            <div class="tab-pane p-3" id="test" role="tabpanel">
+                {% include 'lis/partials/invoice/test.html' %}
+            </div>
+            <div class="tab-pane p-3" id="machine" role="tabpanel">
+                {% include 'lis/partials/invoice/machine.html' %}
+            </div>
+        </div>
+    </div>
+</form>
+<script>
+    $(document).ready(function (e) {
+        let isStart = false;
+        let intervalId = null; // To store the interval ID
+     
+        var invoice_id = '{{invoice.invocice_no}}';
+     
+        const fetch_from_stream = () => {
+            $('#runBtn').attr('disabled', true);
+            $.ajax({
+                url: `/fetch/${invoice_id}`,
+                method: 'GET',
+                success: function (response) {
+                    observations = response.data.observations;
+                    observations.forEach(item => {
+                        try {
+                            $(`#${item.code}`).val(item.value);
+                        } catch (err) {
+                            console.log('Parameter not found!');
+                        }
+                    });
+                    // Stop the interval after completing fetch
+                    isStart = false;
+                    if (intervalId) {
+                        clearInterval(intervalId);
+                        intervalId = null; // Reset interval ID
+                    }
+                    console.log('Interval stopped');
+                },
+                error: function (xhr, status, err) {
+                    console.log(err);
+                },
+                complete: function () {
+                    $('#runBtn').attr('disabled', false);
+                }
+            });
+        };
+     
+        $('#runBtn').on('click', function (e) {
+            var protocol = $(this).data('href');
+            window.open(protocol, "_self");
+            if (!isStart) {
+                isStart = true;
+                console.log('Starting interval');
+                intervalId = setInterval(fetch_from_stream, 3000);
+            }
+        });
+    });
+    </script>
+{% endblock content %}

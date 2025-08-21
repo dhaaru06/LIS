@@ -1,0 +1,94 @@
+{% extends 'lis/base.html' %}
+
+{% block title %}
+Particular Edit || LIS
+{% endblock title%}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true" hx-indicator="#loader" href="/test_particular/{{particular.test.id}}">Test</a></li>
+            <li class="breadcrumb-item"><a hx-boost="true"  href="#">Edit</a></li>
+        </ul>
+        <div class="input-group justify-content-between mb-2">
+            <h4 class="card-title">Edit particular ({{particular.id}})</h4>
+        </div>
+        <form method="post" hx-boost="true" hx-indicator="#loader" class="form-horizontal">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">Particular</label>
+                    <input type="text" name="particular" id="particular" value="{{particular.particular}}" placeholder="Enter Particular" class="form-control" required />
+                </div>
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">Unit</label>
+                    <select name="unit" class="form-select">
+                        {% for u in units %}
+                        <option value="{{u.id}}" {% if particular.unit == u %} selected {% endif %} >{{u.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>          
+            </div>
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">M.L.V</label>
+                    <input type="number"  value="{{particular.mlv}}" name="mlv" id="mlv" placeholder="0.00" class="form-control" >
+                </div>
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">M.H.V</label>
+                    <input type="number" name="mhv"  value="{{particular.mhv}}" id="mhv" placeholder="0.00" class="form-control" >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">F.L.V</label>
+                    <input type="number" name="flv" id="flv"  value="{{particular.flv}}"  placeholder="0.00" class="form-control" >
+                </div>
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">F.H.V</label>
+                    <input type="number" name="fhv" id="fhv"  value="{{particular.fhv}}" placeholder="0.00" class="form-control" >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">P.L.V</label>
+                    <input type="number" name="plv"  value="{{particular.plv}}"  id="plv" placeholder="0.00" class="form-control" >
+                </div>
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">P.H.V</label>
+                    <input type="number" name="phv" id="phv"  value="{{particular.phv}}"   placeholder="0.00" class="form-control" >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">C.L.V</label>
+                    <input type="number" name="clv" id="clv"   value="{{particular.clv}}" placeholder="0.00" class="form-control" >
+                </div>
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">C.H.V</label>
+                    <input type="number" name="chv" id="chv"  value="{{particular.chv}}"   placeholder="0.00" class="form-control" >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <label for="" class="form-label">Referrence</label>
+                    <textarea name="referrence" id="ref" class="form-control" rows="1">{{particular.reference}}</textarea>
+                </div>
+                <div class="col-6 mb-2">
+                    <label for="" class="form-check-label">Is Ref</label>
+                    <input type="checkbox" name="is_ref" id="is_ref" class="form-check-input" {% if particular.is_ref %} checked {% endif %} >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <button name="_method" value="update" class="btn btn-sm btn-primary">
+                        Save <i class="fa fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}
